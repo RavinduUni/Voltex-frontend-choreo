@@ -74,6 +74,10 @@ Step by step:
 5. `AuthContext` calls `GET /api/users/me` on the backend to load the store's own user record.
 6. `RequireAuth`, `GuestOnly` and `RequireAdmin` protect the routes.
 
+The store's sign-in page at `/signin` has one button. It does not collect a username or password.
+
+![Store sign-in page with the "Sign in or create an account" button](docs/screenshots/store-sign-in.png)
+
 ### Sign-in with PKCE
 
 ```mermaid
@@ -100,9 +104,17 @@ sequenceDiagram
     App->>User: Show the store
 ```
 
+The user enters their username and password on the login page hosted by Choreo, not in the store. The page also has a link to sign up.
+
+![Choreo Identity & Access Management hosted sign-in page](docs/screenshots/choreo-sign-in.jpg)
+
 ### New user sign-up and first store account
 
 New users register through a self sign-up flow hosted by Choreo and return to the store signed in. On the first API call, the backend creates their store account as a CUSTOMER. Admin roles are assigned only in Choreo.
+
+The sign-up form asks for a username, password, first name, last name and email address.
+
+![Choreo Identity & Access Management hosted sign-up page](docs/screenshots/choreo-sign-up.jpg)
 
 ```mermaid
 sequenceDiagram
@@ -290,6 +302,7 @@ The backend must be configured with the same issuer and audience, and with the J
 │   ├── App.jsx            Routes and providers
 │   ├── config.js          Environment-based configuration
 │   └── main.jsx           Entry point and ThunderIDProvider
+├── docs/screenshots/      Screenshots used in this README
 ├── .env.example           Example environment variables
 ├── vercel.json            Production rewrites for /api and the SPA
 └── vite.config.js         Vite config, dev proxy and chunk splitting
